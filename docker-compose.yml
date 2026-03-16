@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  sticker-bot:
+    build: .
+    container_name: sticker-bot
+    restart: unless-stopped
+    volumes:
+      - ./config:/bot/config:ro
+      - ./data:/bot/data
+    environment:
+      - TZ=Asia/Shanghai

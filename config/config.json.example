@@ -1,0 +1,18 @@
+{
+  "bot_name": "Sticker Converter",
+  "bot_token": "YOUR_BOT_TOKEN",
+  "bot_username": "@YOUR_BOT_USERNAME",
+  "convert_workers": 5,
+  "download_workers": 5,
+  "allow_sticker_sets": true,
+  "api_id": 0,
+  "api_hash": "YOUR_API_HASH",
+  "proxy": {
+    "status": false,
+    "type": "http",
+    "host": "127.0.0.1",
+    "port": 10803,
+    "username": "",
+    "password": ""
+  }
+}
