@@ -5,8 +5,6 @@
   "convert_workers": 5,
   "download_workers": 5,
   "allow_sticker_sets": true,
-  "api_id": 0,
-  "api_hash": "YOUR_API_HASH",
   "proxy": {
     "status": false,
     "type": "http",
