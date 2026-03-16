@@ -272,7 +272,85 @@ cp data/users.db data/users.db.bak.$(date +%Y%m%d)
 
 ---
 
-## 6. Troubleshooting
+## 6. Credit System & Admin Top-up
+
+The bot uses a **credits** system. Each successful conversion or export costs 1 credit.
+
+### How Users Get Credits
+
+| Method | Description |
+|--------|-------------|
+| Daily check-in | User sends `/checkin` — gets **1 credit** per day |
+| Admin top-up | Admin uses `/addcredit` to grant credits to any user |
+
+### How to Add Credits (for yourself or others)
+
+**Step 1: Make sure you are the admin**
+
+In `app/handlers.py` line 95, set `ADMIN_USERNAME` to your Telegram username (without @):
+
+```python
+ADMIN_USERNAME = "your_username"   # e.g. "zhangsan"
+```
+
+> Only this username can run `/addcredit`. Others will get a "no permission" error.
+
+**Step 2: Get the user ID**
+
+- Send `/balance` to the bot — the reply shows `ID: 123456789`
+- Or forward a user's message to [@userinfobot](https://t.me/userinfobot)
+
+**Step 3: Add credits**
+
+Send this to your bot in Telegram:
+
+```
+/addcredit <user_id> <amount>
+```
+
+Example:
+
+```
+/addcredit 123456789 100
+```
+
+Bot replies:
+
+```
+✅ Success
+👤 ID: 123456789
+➕ Added: 100 credits
+💰 Balance: 101 credits
+```
+
+### Give Yourself Credits — Full Flow
+
+```
+1. Send /start to the bot       ← register
+2. Send /balance                 ← see your user ID
+3. Note your ID (e.g. 123456789)
+4. Send /addcredit 123456789 999
+5. Done! You now have 999 credits
+```
+
+### Check Balance
+
+Send `/balance`:
+
+```
+👤 My Account
+
+Name: Zhang San
+ID: 123456789
+
+💰 Balance: 999 credits
+📅 Check-ins: 5 days
+🔄 Used: 10 times
+```
+
+---
+
+## 7. Troubleshooting
 
 ### Container exits immediately
 
@@ -318,7 +396,7 @@ docker exec sticker-bot df -h /tmp
 
 ---
 
-## 7. AI Deployment Quick Prompt
+## 8. AI Deployment Quick Prompt
 
 > Copy the prompt below and give it to any AI assistant to deploy.
 

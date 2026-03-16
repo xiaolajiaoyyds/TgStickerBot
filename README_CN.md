@@ -151,8 +151,23 @@ python main.py
 | `/help` | 使用帮助 |
 | `/about` | 关于机器人 |
 | `/checkin` | 每日签到（+1 次） |
-| `/balance` | 查看余额 |
-| `/addcredit <用户ID> <数量>` | 管理员充值 |
+| `/balance` | 查看余额和用户 ID |
+| `/addcredit <用户ID> <数量>` | **仅管理员**：给指定用户充值 |
+
+### 次数系统
+
+每次转换消耗 **1 次**。获取次数的方式：
+
+- `/checkin` — 每天签到 **+1 次**
+- 管理员充值 — `/addcredit <用户ID> <数量>`
+
+**如何给自己充值：**
+
+1. 给 Bot 发送 `/start`（注册账号）
+2. 发送 `/balance` — 记下你的 `ID`
+3. 发送 `/addcredit 你的ID 999`
+
+> 只有 `app/handlers.py` 中 `ADMIN_USERNAME` 对应的账号才能使用 `/addcredit`。详见 [部署指南](DEPLOY_CN.md)。
 
 ## 转换预设
 

@@ -148,8 +148,23 @@ python main.py
 | `/help` | Usage help |
 | `/about` | About the bot |
 | `/checkin` | Daily check-in (+1 credit) |
-| `/balance` | Check balance |
-| `/addcredit <uid> <n>` | Admin: add credits |
+| `/balance` | Check balance and user ID |
+| `/addcredit <uid> <n>` | **Admin only**: add `n` credits to user `uid` |
+
+### Credit System
+
+Each conversion costs **1 credit**. Users get credits by:
+
+- `/checkin` — **+1 credit** per day
+- Admin top-up — `/addcredit <user_id> <amount>`
+
+**How to give yourself credits:**
+
+1. Send `/start` to the bot (register)
+2. Send `/balance` — note your `ID`
+3. Send `/addcredit <your_id> 999`
+
+> Only the account matching `ADMIN_USERNAME` in `app/handlers.py` can use `/addcredit`. See [Deployment Guide](DEPLOY.md) for details.
 
 ## Conversion Presets
 
