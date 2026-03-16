@@ -2,7 +2,7 @@
 
 A Telegram bot that converts TGS (Lottie) animated stickers to GIF / PNG / WebP / APNG.
 
-**[中文文档](README_CN.md)**
+**[中文文档](README_CN.md)** | **[Deployment Guide](DEPLOY.md)** | **[部署指南](DEPLOY_CN.md)**
 
 ## Features
 

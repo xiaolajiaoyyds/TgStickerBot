@@ -2,7 +2,7 @@
 
 Telegram 动态贴纸转换机器人 — 将 TGS (Lottie) 动态贴纸转换为 GIF / PNG / WebP / APNG 格式。
 
-**[English](README.md)**
+**[English](README.md)** | **[Deployment Guide](DEPLOY.md)** | **[部署指南](DEPLOY_CN.md)**
 
 ## 功能特性
 
